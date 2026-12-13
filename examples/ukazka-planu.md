@@ -1,8 +1,10 @@
 # Ukázka plánu (vzorová domácnost, 4 osoby)
 
-> Ilustrativní ukázka formátu, sestavená ručně podle pravidel v [CLAUDE.md](../CLAUDE.md). Není to záznam skutečného nákupu, proto chybí ceny a náhrady. Živiny jsou odhady. Skutečný plán obsahuje recepty ke všem jídlům.
+> Ilustrativní ukázka formátu, sestavená ručně podle pravidel v [CLAUDE.md](../CLAUDE.md). Není to záznam skutečného nákupu, proto chybí ceny a náhrady. Živiny jsou odhady.
 
-## Přehled týdne
+Ukázka má dvě části: **přehled celého týdne** (5 jídel) a **recepty jen ke dvěma z nich**. Skutečný plán z `/plan-week` obsahuje recepty ke všem.
+
+## 1. Přehled celého týdne
 
 | Den | Jídlo | Poznámka |
 |---|---|---|
@@ -12,7 +14,11 @@
 | so | Pečená treska s bramborami a fazolkami | čerstvé |
 | ne | Celozrnné špagety s krevetami a rajčaty | čerstvé |
 
-## Krůtí chilli s fazolemi a rýží (po + út, 8 porcí)
+## 2. Ukázka receptů (2 z 5 jídel)
+
+Jeden recept na všední dny (do krabiček) a jeden víkendový (s rybou).
+
+### Krůtí chilli s fazolemi a rýží (po + út, 8 porcí)
 
 **Porce:** asi 590 kcal, bílkoviny 38 g, sacharidy 73 g, tuky 16 g
 
@@ -27,7 +33,7 @@
 
 **Krabičky:** chilli a rýži do hlavní, jogurt zvlášť. V lednici 3 dny. Mikrovlnka 2–3 minuty na 700 W, v polovině promíchat.
 
-## Pečená treska s bramborami a fazolkami (so, 4 porce)
+### Pečená treska s bramborami a fazolkami (so, 4 porce)
 
 **Porce:** asi 435 kcal, bílkoviny 37 g, sacharidy 52 g, tuky 9 g
 
