@@ -1,0 +1,14 @@
+# Lokální nastavení a tajemství
+.claude/settings.local.json
+.env
+.env.*
+*.local.md
+
+# Osobní data (spíž, vygenerované plány)
+pantry.md
+plans/
+output/
+
+# Systémové soubory
+.DS_Store
+Thumbs.db
