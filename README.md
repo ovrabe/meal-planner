@@ -2,6 +2,8 @@
 
 Týdenní plán obědů a nákup na Rohlík.cz v [Claude Code](https://code.claude.com/docs). Napíšeš `/plan-week` a Claude navrhne jídla na týden, napíše recepty s odhadem živin a naplní košík. **Objednávku neodesílá**, tu zkontroluješ a potvrdíš sám.
 
+Jak vypadá výstup: [ukázka plánu](examples/ukazka-planu.md).
+
 > **Upozornění:** osobní ukázkový projekt, ne oficiální produkt Rohlíku ani Anthropicu. Výživové hodnoty jsou odhady modelu. Plán i košík před objednáním zkontroluj, hlavně pokud máš alergie.
 
 ## Co potřebuješ
@@ -110,6 +112,7 @@ Názvy nástrojů se můžou časem změnit, ověř je přes `/mcp`.
 | `.claude/settings.json` | oprávnění |
 | `.mcp.json` | adresa MCP serveru Rohlíku |
 | `pantry.example.md` | vzor spíže |
+| `examples/ukazka-planu.md` | ukázka výstupu |
 
 `CLAUDE.local.md`, `pantry.md` a `plans/` jsou osobní a `.gitignore` je vynechává.
 
