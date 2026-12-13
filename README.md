@@ -1,4 +1,4 @@
-![meal-planner: an AI agent plans the week and fills the grocery cart, a human places the order](assets/banner.svg)
+![meal-planner: seven lunches planned for the week. AI plans and fills the cart, you decide whether to order](assets/header.png)
 
 A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. **The human places the order.**
 
@@ -18,6 +18,11 @@ It is a small, complete example of what I care about in AI adoption: a real rout
 
 ## How it works
 
+![Four steps. 1 Ask: type /plan-week. 2 Plan: meals and recipes from your rules. 3 Approve: Claude asks before it touches your cart. 4 Order: you check the cart and submit it.](assets/how-it-works.png)
+
+<details>
+<summary>Architecture: what the agent reads, calls and writes</summary>
+
 ```mermaid
 flowchart LR
     user(["You"]) -->|"/plan-week"| agent["Claude Code agent"]
@@ -30,11 +35,13 @@ flowchart LR
 
 MCP (Model Context Protocol) is the standard that lets the agent use an external service, here the Rohlík product search and cart.
 
+</details>
+
 ## Where the human decides
 
-![What the agent does on its own, what it asks about first, and what it never does](assets/boundaries.svg)
+![Planned by AI, paid by a human. A sample week on a receipt, the approval question before anything goes into the cart, and zero orders placed by AI.](assets/human-decides.png)
 
-You review the cart and place the order yourself. The three columns are not equally strict, see the table.
+You review the cart and place the order yourself. The guardrails behind that are not equally strict:
 
 | Guardrail | How it is enforced |
 |---|---|
