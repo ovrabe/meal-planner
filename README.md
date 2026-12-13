@@ -1,48 +1,88 @@
-# meal-planner
+![meal-planner: an AI agent plans the week and fills the grocery cart, a human places the order](assets/banner.svg)
 
-Týdenní plán obědů a nákup na Rohlík.cz v [Claude Code](https://code.claude.com/docs). Napíšeš `/plan-week` a Claude navrhne jídla na týden, napíše recepty s odhadem živin a naplní košík. **Objednávku neodesílá**, tu zkontroluješ a potvrdíš sám.
+A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. **The human places the order.**
 
-Jak vypadá výstup: [ukázka plánu](examples/ukazka-planu.md).
+> **Česky:** Týdenní plánovač obědů v Claude Code. Na příkaz `/plan-week` navrhne jídla, napíše recepty a naplní košík na Rohlíku. Objednávku zkontroluješ a odešleš sám. Pravidla, příkaz i [ukázka plánu](examples/ukazka-planu.md) jsou česky.
 
-> **Upozornění:** osobní ukázkový projekt, ne oficiální produkt Rohlíku ani Anthropicu. Výživové hodnoty jsou odhady modelu. Plán i košík před objednáním zkontroluj, hlavně pokud máš alergie.
+## Why it matters
 
-## Co potřebuješ
+| | Before | With the agent |
+|---|---|---|
+| Planning the week | 20–30 minutes by hand | one command |
+| Shopping | store trips, sometimes two a week, 2–3 hours each with travel | review the cart, submit, wait for delivery |
+| Recipes and nutrition | not written down | saved every week, with estimated nutrition |
 
-- [Claude Code](https://code.claude.com/docs) (vyžaduje placené předplatné Claude nebo API účet),
-- účet na Rohlík.cz,
-- git.
+The before figures are my own estimates. The time spent reviewing has not been measured. The saved travel comes from **home delivery**; what the agent adds is the planning, the product selection and filling the cart.
 
-## Jak začít
+It is a small, complete example of what I care about in AI adoption: a real routine, clear limits on what the agent may do, and a check that those limits hold.
 
-1. Nainstaluj Claude Code, pokud ho nemáš. Na macOS a Linuxu takto, ostatní možnosti jsou v [dokumentaci](https://code.claude.com/docs):
+## How it works
+
+```mermaid
+flowchart LR
+    user(["You"]) -->|"/plan-week"| agent["Claude Code agent"]
+    rules[/"CLAUDE.md<br>household, nutrition, rules"/] --> agent
+    pantry[/"pantry.md<br>what is at home"/] --> agent
+    agent <-->|"MCP"| shop[("Rohlík<br>products and cart")]
+    agent --> plan[/"plans/<br>weekly plan and recipes"/]
+    shop --> review{{"You review<br>and order"}}
+```
+
+MCP (Model Context Protocol) is the standard that lets the agent use an external service, here the Rohlík product search and cart.
+
+## Where the human decides
+
+![What the agent does on its own, what it asks about first, and what it never does](assets/boundaries.svg)
+
+You review the cart and place the order yourself. The three columns are not equally strict, see the table.
+
+| Guardrail | How it is enforced |
+|---|---|
+| Never submit, pay or cancel an order | instruction in `CLAUDE.md` |
+| Every Rohlík tool call needs approval | permission rule in `.claude/settings.json` |
+| Writing without a prompt is limited to `plans/` | permission rule in `.claude/settings.json` |
+| Personal data stays out of git | `.gitignore` |
+
+An instruction guides the model; a permission rule is enforced by Claude Code. The order rule is the former, which is why the approval prompt sits in front of every Rohlík call.
+
+## What was verified
+
+- A real run searched products and added 38 items to a cart, with none failing.
+- A fresh copy of the project connected to Rohlík through `.mcp.json`, and the approval prompt appeared even in auto mode.
+- Rejecting the "add to cart" prompt left the cart unchanged, and the plan was still saved.
+- Reviewing the permissions before publishing turned up rules that did not do what they appeared to do: a file rule that was never applied, and a command header that skipped the prompts. Both are fixed.
+
+Not verified: the narrowed permission set below, and installation on Windows.
+
+I set the requirements, made the decisions and tested it; Claude Code wrote much of the files.
+
+## Try it
+
+You need [Claude Code](https://code.claude.com/docs) (paid Claude plan or API account), a Rohlík.cz account and git.
+
+1. Install Claude Code. On macOS and Linux:
 
    ```bash
    curl -fsSL https://claude.ai/install.sh | bash
    ```
 
-2. Zkopíruj si projekt:
+2. Get the project and start Claude Code in it:
 
    ```bash
    git clone https://github.com/ovrabe/meal-planner.git
    ```
 
-3. Spusť Claude Code v jeho složce:
-
    ```bash
    cd meal-planner && claude
    ```
 
-4. Projdi úvodní dotazy. Vybírá se šipkami a potvrzuje Enterem.
-   - Při prvním spuštění Claude Code si vybereš vzhled a přihlásíš se ke Claude.
-   - Potvrď, že složce důvěřuješ.
-   - U nalezeného serveru `rohlik` zvol **Use this MCP server** (MCP server připojuje Claude ke službě Rohlíku). Kurzor stojí na odmítnutí, takže samotný Enter nestačí.
-5. Napiš `/mcp`, vyber `rohlik` a přihlas se svým účtem. Pokud tam vidíš i Rohlík připojený k tvému účtu Claude, vypni ho.
-6. Uprav si projekt podle sebe (viz níže).
-7. Napiš `/plan-week`. Jiný týden zadáš datem pondělí: `/plan-week 2027-01-04`.
+3. Answer the first-run questions (arrow keys, then Enter): sign in, trust the folder, and choose **Use this MCP server** for `rohlik`. The cursor starts on the rejecting option.
+4. Type `/mcp`, select `rohlik` and sign in. If you also see a Rohlík connector from your Claude account, disable it.
+5. Make it yours (below), then type `/plan-week`. For another week add the Monday date: `/plan-week 2027-01-04`.
 
-## Uprav podle sebe
+### Make it yours
 
-**Domácnost:** vytvoř soubor `CLAUDE.local.md`. Má přednost před vzorovými hodnotami a do gitu se nedostane.
+Create `CLAUDE.local.md` for your household. It overrides the sample values and is not committed. Keep the Czech headings, the rules are in Czech:
 
 ```markdown
 ## DOMÁCNOST
@@ -53,26 +93,11 @@ Jak vypadá výstup: [ukázka plánu](examples/ukazka-planu.md).
 - Nemáme rádi: houby.
 ```
 
-**Spíž:** co máš doma a nechceš kupovat, zapiš do `pantry.md`. Bez něj se koupí i sůl a olej.
+Optionally list what you already have in `pantry.md` (`cp pantry.example.md pantry.md`). Nutrition and weekly rhythm are in the `VÝŽIVA` and `PLÁN` sections of `CLAUDE.md`.
 
-```bash
-cp pantry.example.md pantry.md
-```
+### Fewer prompts
 
-**Výživa a rytmus týdne:** sekce VÝŽIVA a PLÁN v `CLAUDE.md`. Výchozí nastavení vaří na všední dny do krabiček (po + út, st + čt, pá) a o víkendu čerstvě.
-
-## Co se stane po spuštění
-
-- Claude se podívá do košíku. Když v něm něco je, zeptá se, co s tím.
-- Vyhledá produkty a přidá je do tvého skutečného košíku.
-- Uloží plán s recepty do `plans/YYYY-MM-DD-obedy.md`.
-- Ty zkontroluješ košík na rohlik.cz a objednávku odešleš.
-
-## Oprávnění
-
-`.claude/settings.json` povoluje zápis do `plans/` a u každého nástroje serveru `rohlik` se ptá. Ptá se i v auto režimu. Volbou **No** akci zamítneš, například přidání do košíku, a plán si můžeš nechat uložit i bez nákupu.
-
-Když tě potvrzování obtěžuje, nahraď v tom souboru blok `permissions` tímhle. Řádek `ask` musí zmizet, protože má přednost před `allow`.
+To allow search and adding to the cart without asking, and block cart clearing, delivery and payment changes, replace the `permissions` block in `.claude/settings.json`. The `ask` line must go, because it takes priority over `allow`.
 
 ```json
 {
@@ -98,24 +123,19 @@ Když tě potvrzování obtěžuje, nahraď v tom souboru blok `permissions` tí
 }
 ```
 
-Názvy nástrojů se můžou časem změnit, ověř je přes `/mcp`.
+Check tool names with `/mcp`, they can change. In the default mode, a tool that is not listed still prompts; in auto and bypass modes it does not. These rules apply only to the server from `.mcp.json`, not to a Rohlík connector or plugin.
 
-- Na nástroj, který v seznamu není, se Claude Code ve výchozím režimu zeptá. V auto a bypass režimu to neplatí.
-- Pravidla platí jen pro server z `.mcp.json`. Rohlík připojený jako konektor nebo plugin má nástroje pod jiným názvem a pravidla se na něj nevztahují.
+## Repository
 
-## Soubory
-
-| Soubor | K čemu |
+| Path | Purpose |
 |---|---|
-| `CLAUDE.md` | pravidla: chování, domácnost, výživa, plán, nákup, výstup |
-| `.claude/commands/plan-week.md` | příkaz `/plan-week` |
-| `.claude/settings.json` | oprávnění |
-| `.mcp.json` | adresa MCP serveru Rohlíku |
-| `pantry.example.md` | vzor spíže |
-| `examples/ukazka-planu.md` | ukázka výstupu |
+| `CLAUDE.md` | rules: behaviour, household, nutrition, planning, shopping, output |
+| `.claude/commands/plan-week.md` | the `/plan-week` command |
+| `.claude/settings.json` | permissions |
+| `.mcp.json` | address of the Rohlík MCP server |
+| `examples/ukazka-planu.md` | illustrative sample plan (Czech) |
+| `pantry.example.md` | pantry template |
 
-`CLAUDE.local.md`, `pantry.md` a `plans/` jsou osobní a `.gitignore` je vynechává.
+## Disclaimer and licence
 
-## Licence
-
-[MIT](LICENSE)
+A personal sample project, not an official product of Rohlík or Anthropic. Nutrition values are model estimates: check the plan and the cart before ordering, especially with allergies. [MIT](LICENSE).
