@@ -2,7 +2,7 @@
 
 Claude Code zde každý týden sestaví plán obědů, uloží recepty do souboru a naplní košík na Rohlíku přes MCP. Objednávku nikdy neodesílá, tu kontroluje a potvrzuje člověk.
 
-Tohle je referenční příklad. Hodnoty v sekci DOMÁCNOST a VÝŽIVA nahraď svými.
+Uprav si: DOMÁCNOST (v `CLAUDE.local.md`), VÝŽIVA a PLÁN. Pravidla chování chrání tvůj účet a košík, ta neměň.
 
 ## Pravidla chování
 
