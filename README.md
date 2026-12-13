@@ -1,4 +1,4 @@
-![meal-planner: planned by AI, paid by a human. A sample week on a receipt, the approval question before anything goes into the cart, and zero orders placed by AI.](assets/header.png)
+![meal-planner: planned by AI, paid by a human. A sample week on a receipt, the approval question before anything goes into the cart, and zero orders placed by AI.](assets/hero-receipt.png)
 
 A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. **The human places the order.**
 
@@ -18,7 +18,7 @@ It is a small, complete example of what I care about in AI adoption: a real rout
 
 ## How it works
 
-![Four steps. 1 Ask: type /plan-week. 2 Plan: meals and recipes from your rules. 3 Approve: Claude asks before it touches your cart. 4 Order: you check the cart and submit it.](assets/how-it-works.png)
+![Four steps. 1 Ask: type /plan-week. 2 Plan: meals and recipes from your rules. 3 Approve: Claude asks before it touches your cart. 4 Order: you check the cart and submit it.](assets/steps-receipt.png)
 
 <details>
 <summary>Architecture: what the agent reads, calls and writes</summary>
