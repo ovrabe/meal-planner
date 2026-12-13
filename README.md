@@ -1,4 +1,4 @@
-![meal-planner: seven lunches planned for the week. AI plans and fills the cart, you decide whether to order](assets/header.png)
+![meal-planner: planned by AI, paid by a human. A sample week on a receipt, the approval question before anything goes into the cart, and zero orders placed by AI.](assets/header.png)
 
 A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. **The human places the order.**
 
@@ -38,8 +38,6 @@ MCP (Model Context Protocol) is the standard that lets the agent use an external
 </details>
 
 ## Where the human decides
-
-![Planned by AI, paid by a human. A sample week on a receipt, the approval question before anything goes into the cart, and zero orders placed by AI.](assets/human-decides.png)
 
 You review the cart and place the order yourself. The guardrails behind that are not equally strict:
 
