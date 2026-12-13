@@ -1,9 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Read",
-      "Glob",
-      "Write(plans/**)"
+      "Edit(plans/**)"
     ],
     "ask": [
       "mcp__rohlik"

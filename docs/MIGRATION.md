@@ -26,7 +26,7 @@ Původní řešení běželo jako projekt v claude.ai s konektory Rohlík a Goog
 
 V claude.ai šlo nastavit každý nástroj zvlášť. V Claude Code se oprávnění nastavují v `.claude/settings.json`. Výchozí konfigurace je opatrná: všechny nástroje Rohlíku se ptají (`ask`).
 
-Až uvidíš skutečné názvy nástrojů (`/mcp` → rohlik), zúžíš to takto. Níže je ukázka, názvy si dosaď podle výpisu:
+Až uvidíš skutečné názvy nástrojů (`/mcp` → rohlik), zúžíš to takto. Řádek `"ask": ["mcp__rohlik"]` musíš odstranit: pravidla se vyhodnocují v pořadí deny, ask, allow, takže by `ask` pro celý server přebil každé `allow`. Níže je ukázka, názvy si dosaď podle výpisu:
 
 ```json
 {
@@ -38,13 +38,12 @@ Až uvidíš skutečné názvy nástrojů (`/mcp` → rohlik), zúžíš to takt
     "deny": [
       "mcp__rohlik__<zruseni_objednavky>",
       "mcp__rohlik__<reklamace>"
-    ],
-    "ask": ["mcp__rohlik"]
+    ]
   }
 }
 ```
 
-Pravidlo: čtení a práce s košíkem povolit, zrušení objednávky, reklamace a odškodné zakázat, ostatní nechat na potvrzení. Názvy v ukázce nejsou skutečné, před použitím je ověř, jinak pravidlo nic neudělá.
+Pravidlo: čtení a práce s košíkem povolit, zrušení objednávky, reklamace a odškodné zakázat, ostatní nechat na potvrzení (co není v žádném seznamu, na to se Claude Code ve výchozím režimu zeptá; v auto a bypass režimu to neplatí). Názvy v ukázce nejsou skutečné, před použitím je ověř, jinak pravidlo nic neudělá.
 
 ## Plánování
 
