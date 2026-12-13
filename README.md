@@ -2,6 +2,8 @@
 
 Týdenní plán obědů a nákup na Rohlíku v Claude Code. Claude podle pravidel v `CLAUDE.md` navrhne jídla, spočítá výživu, uloží recepty do Markdownu a přes MCP server Rohlíku naplní košík. Objednávku nikdy neodesílá.
 
+> **Upozornění:** osobní ukázkový projekt, ne oficiální produkt Rohlíku ani Anthropicu. Výživové hodnoty, ceny porcí a obsah košíku před objednáním zkontroluj.
+
 Projekt vznikl jako přenos stejného řešení z chatového projektu v claude.ai (Rohlík + Google Disk) do Claude Code. Postup migrace a rozdíly jsou v [docs/MIGRATION.md](docs/MIGRATION.md).
 
 ## Jak to funguje
@@ -43,6 +45,10 @@ Objednávku pak zkontroluješ a odešleš ručně na rohlik.cz.
 
 ## Omezení
 
-- Nástroje Rohlíku se při každém použití ptají na souhlas, dokud oprávnění nezúžíš (viz MIGRACE, sekce Oprávnění).
+- Nástroje serveru z `.mcp.json` se ptají na souhlas, dokud oprávnění nezúžíš (viz [MIGRATION.md](docs/MIGRATION.md), sekce Oprávnění). Pro Rohlík připojený jako konektor nebo plugin tato pravidla neplatí.
 - Nutriční hodnoty jsou odhady modelu, ne výpočet z databáze potravin.
 - Dostupnost a ceny jsou aktuální jen v okamžiku spuštění.
+
+## Licence
+
+[MIT](LICENSE)
