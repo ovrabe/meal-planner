@@ -26,24 +26,36 @@ Původní řešení běželo jako projekt v claude.ai s konektory Rohlík a Goog
 
 V claude.ai šlo nastavit každý nástroj zvlášť. V Claude Code se oprávnění nastavují v `.claude/settings.json`. Výchozí konfigurace je opatrná: všechny nástroje Rohlíku se ptají (`ask`).
 
-Až uvidíš skutečné názvy nástrojů (`/mcp` → rohlik), zúžíš to takto. Řádek `"ask": ["mcp__rohlik"]` musíš odstranit: pravidla se vyhodnocují v pořadí deny, ask, allow, takže by `ask` pro celý server přebil každé `allow`. Níže je ukázka, názvy si dosaď podle výpisu:
+Až uvidíš skutečné názvy nástrojů (`/mcp` → rohlik), zúžíš to takto. Řádek `"ask": ["mcp__rohlik"]` musíš odstranit: pravidla se vyhodnocují v pořadí deny, ask, allow, takže by `ask` pro celý server přebil každé `allow`. Příklad:
 
 ```json
 {
   "permissions": {
     "allow": [
-      "mcp__rohlik__<hledani_produktu>",
-      "mcp__rohlik__<pridani_do_kosiku>"
+      "mcp__rohlik__batch_search_products",
+      "mcp__rohlik__get_product_details",
+      "mcp__rohlik__get_products_composition_batch",
+      "mcp__rohlik__get_cart",
+      "mcp__rohlik__add_items_to_cart"
     ],
     "deny": [
-      "mcp__rohlik__<zruseni_objednavky>",
-      "mcp__rohlik__<reklamace>"
+      "mcp__rohlik__clear_cart",
+      "mcp__rohlik__repeat_order",
+      "mcp__rohlik__reserve_timeslot",
+      "mcp__rohlik__change_timeslot_checkout",
+      "mcp__rohlik__select_delivery_address_checkout",
+      "mcp__rohlik__update_payment_method_checkout",
+      "mcp__rohlik__cancel_scheduled_task"
     ]
   }
 }
 ```
 
-Pravidlo: čtení a práce s košíkem povolit, zrušení objednávky, reklamace a odškodné zakázat, ostatní nechat na potvrzení (co není v žádném seznamu, na to se Claude Code ve výchozím režimu zeptá; v auto a bypass režimu to neplatí). Názvy v ukázce nejsou skutečné, před použitím je ověř, jinak pravidlo nic neudělá.
+Pravidlo: hledání a přidávání do košíku povolit; mazání košíku, opakování objednávky, termíny, adresu, platbu a plánované úlohy zakázat; ostatní nechat na potvrzení (co není v žádném seznamu, na to se Claude Code ve výchozím režimu zeptá; v auto a bypass režimu to neplatí).
+
+Názvy nástrojů jsou odečtené z konektoru Rohlíku (prosinec 2026). U serveru z `.mcp.json` je před použitím ověř přes `/mcp`, protože se můžou lišit nebo časem změnit.
+
+**Pozor:** pravidla s `mcp__rohlik` platí jen pro server z `.mcp.json`. Když Rohlík připojíš jako konektor nebo plugin, nástroje mají jiný prefix a tato pravidla se na ně nevztahují.
 
 ## Plánování
 
