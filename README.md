@@ -12,22 +12,31 @@ Týdenní plán obědů a nákup na Rohlík.cz v [Claude Code](https://code.clau
 
 ## Jak začít
 
-1. Zkopíruj si projekt:
+1. Nainstaluj Claude Code, pokud ho nemáš. Na macOS a Linuxu takto, ostatní možnosti jsou v [dokumentaci](https://code.claude.com/docs):
+
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+
+2. Zkopíruj si projekt:
 
    ```bash
    git clone https://github.com/ovrabe/meal-planner.git
    ```
 
-2. Spusť Claude Code v jeho složce:
+3. Spusť Claude Code v jeho složce:
 
    ```bash
    cd meal-planner && claude
    ```
 
-3. Potvrď, že chceš použít MCP server `rohlik` (připojení Claude ke službě Rohlíku).
-4. Napiš `/mcp`, vyber `rohlik` a přihlas se svým účtem.
-5. Uprav si projekt podle sebe (viz níže).
-6. Napiš `/plan-week`. Jiný týden zadáš datem pondělí: `/plan-week 2027-01-04`.
+4. Projdi úvodní dotazy. Vybírá se šipkami a potvrzuje Enterem.
+   - Při prvním spuštění Claude Code si vybereš vzhled a přihlásíš se ke Claude.
+   - Potvrď, že složce důvěřuješ.
+   - U nalezeného serveru `rohlik` zvol **Use this MCP server** (MCP server připojuje Claude ke službě Rohlíku). Kurzor stojí na odmítnutí, takže samotný Enter nestačí.
+5. Napiš `/mcp`, vyber `rohlik` a přihlas se svým účtem. Pokud tam vidíš i Rohlík připojený k tvému účtu Claude, vypni ho.
+6. Uprav si projekt podle sebe (viz níže).
+7. Napiš `/plan-week`. Jiný týden zadáš datem pondělí: `/plan-week 2027-01-04`.
 
 ## Uprav podle sebe
 
@@ -59,7 +68,7 @@ cp pantry.example.md pantry.md
 
 ## Oprávnění
 
-`.claude/settings.json` povoluje zápis do `plans/` a u každého nástroje serveru `rohlik` se ptá.
+`.claude/settings.json` povoluje zápis do `plans/` a u každého nástroje serveru `rohlik` se ptá. Ptá se i v auto režimu. Volbou **No** akci zamítneš, například přidání do košíku, a plán si můžeš nechat uložit i bez nákupu.
 
 Když tě potvrzování obtěžuje, nahraď v tom souboru blok `permissions` tímhle. Řádek `ask` musí zmizet, protože má přednost před `allow`.
 
