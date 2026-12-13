@@ -1,18 +1,19 @@
-![meal-planner: planned by AI, paid by a human. A sample week on a receipt, the approval question before anything goes into the cart, and zero orders placed by AI.](assets/hero-receipt.png)
+![meal-planner: planned by AI, paid by a human. My weekly time on lunches and shopping went from about 6 hours to 20–30 minutes (estimate). A sample week on a receipt, the approval question before anything goes into the cart, and 38 items put in the cart in one real run.](assets/hero-time.png)
 
-A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. **The human places the order.**
+A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. **The order stays with you by design:** you confirm, the agent does the rest. My weekly time on lunches and shopping dropped from about 6 hours to 20–30 minutes.
 
-> **Česky:** Týdenní plánovač obědů v Claude Code. Na příkaz `/plan-week` navrhne jídla, napíše recepty a naplní košík na Rohlíku. Objednávku zkontroluješ a odešleš sám. Pravidla, příkaz i [ukázka plánu](examples/ukazka-planu.md) jsou česky.
+> **Česky:** Týdenní plánovač obědů v Claude Code. Na příkaz `/plan-week` navrhne jídla, napíše recepty a naplní košík na Rohlíku. Objednávku zkontroluješ a odešleš sám. Pravidla, příkaz i [ukázka plánu](examples/ukazka-planu.md) jsou česky. Z přibližně 6 hodin týdně na 20–30 minut (můj odhad).
 
-## Why it matters
+## About 6 hours a week, down to 20–30 minutes
 
 | | Before | With the agent |
 |---|---|---|
 | Planning the week | 20–30 minutes by hand | one command |
-| Shopping | store trips, sometimes two a week, 2–3 hours each with travel | review the cart, submit, wait for delivery |
+| Shopping | 2–3 store trips a week, with travel | review the cart, submit, wait for delivery |
 | Recipes and nutrition | not written down | saved every week, with estimated nutrition |
+| **My time per week** | **around 6 hours** | **20–30 minutes:** run the agent, answer pantry questions, read the recipes, check the cart |
 
-The before figures are my own estimates. The time spent reviewing has not been measured. The saved travel comes from **home delivery**; what the agent adds is the planning, the product selection and filling the cart.
+All times are my own estimates, not measurements. The saved travel comes from **home delivery**; what the agent adds is the planning, the product selection and filling the cart.
 
 It is a small, complete example of what I care about in AI adoption: a real routine, clear limits on what the agent may do, and a check that those limits hold.
 
