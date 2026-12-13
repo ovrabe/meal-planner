@@ -21,22 +21,14 @@ It is a small, complete example of what I care about in AI adoption: a real rout
 
 ![Four steps. 1 Ask: type /plan-week. 2 Plan: meals and recipes from your rules. 3 Approve: Claude asks before it touches your cart. 4 Order: you check the cart and submit it.](assets/steps-receipt.png)
 
-<details>
-<summary>Architecture: what the agent reads, calls and writes</summary>
+## Architecture
 
-```mermaid
-flowchart LR
-    user(["You"]) -->|"/plan-week"| agent["Claude Code agent"]
-    rules[/"CLAUDE.md<br>household, nutrition, rules"/] --> agent
-    pantry[/"pantry.md<br>what is at home"/] --> agent
-    agent <-->|"MCP"| shop[("Rohlík<br>products and cart")]
-    agent --> plan[/"plans/<br>weekly plan and recipes"/]
-    shop --> review{{"You review<br>and order"}}
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+  <img src="assets/architecture-light.svg" alt="You run /plan-week in Claude Code. The agent reads CLAUDE.md, the command file, CLAUDE.local.md and pantry.md, asks before each Rohlík call, searches products and fills the cart through the Rohlík MCP server, and saves the plan to plans/. Permissions in .claude/settings.json are enforced by Claude Code. You review the cart and submit the order.">
+</picture>
 
 MCP (Model Context Protocol) is the standard that lets the agent use an external service, here the Rohlík product search and cart.
-
-</details>
 
 ## Where the human decides
 
@@ -139,6 +131,7 @@ Check tool names with `/mcp`, they can change. In the default mode, a tool that 
 | `.claude/commands/plan-week.md` | the `/plan-week` command |
 | `.claude/settings.json` | permissions |
 | `.mcp.json` | address of the Rohlík MCP server |
+| `scripts/build-architecture-diagram.mjs` | draws the architecture diagram (light and dark) |
 | `examples/ukazka-planu.md` | illustrative sample plan (Czech) |
 | `pantry.example.md` | pantry template |
 
