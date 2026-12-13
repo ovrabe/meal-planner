@@ -1,7 +1,6 @@
 ---
 description: Sestaví plán obědů na příští týden a naplní košík na Rohlíku
 argument-hint: "[volitelně: datum pondělí ve tvaru YYYY-MM-DD]"
-allowed-tools: Read, Write, Glob
 ---
 
 Sestav plán obědů na příští týden podle pravidel v CLAUDE.md. Pokud je zadán argument ($ARGUMENTS), je to datum pondělí; jinak vezmi nejbližší následující pondělí.
