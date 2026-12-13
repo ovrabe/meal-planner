@@ -23,10 +23,7 @@ It is a small, complete example of what I care about in AI adoption: a real rout
 
 ## Architecture
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
-  <img src="assets/architecture-light.svg" alt="You run /plan-week in Claude Code. The agent reads CLAUDE.md, the command file, CLAUDE.local.md and pantry.md, asks before each Rohlík call, searches products and fills the cart through the Rohlík MCP server, and saves the plan to plans/. Permissions in .claude/settings.json are enforced by Claude Code. You review the cart and submit the order.">
-</picture>
+![You run /plan-week in Claude Code. The agent reads CLAUDE.md, the command file, CLAUDE.local.md and pantry.md, asks before each Rohlík call, searches products and fills the cart through the Rohlík MCP server, and saves the plan to plans/. Permissions in .claude/settings.json are enforced by Claude Code. You review the cart and submit the order.](assets/architecture.svg)
 
 MCP (Model Context Protocol) is the standard that lets the agent use an external service, here the Rohlík product search and cart.
 
@@ -131,7 +128,7 @@ Check tool names with `/mcp`, they can change. In the default mode, a tool that 
 | `.claude/commands/plan-week.md` | the `/plan-week` command |
 | `.claude/settings.json` | permissions |
 | `.mcp.json` | address of the Rohlík MCP server |
-| `scripts/build-architecture-diagram.mjs` | draws the architecture diagram (light and dark) |
+| `scripts/build-architecture-diagram.mjs` | draws the architecture diagram |
 | `examples/ukazka-planu.md` | illustrative sample plan (Czech) |
 | `pantry.example.md` | pantry template |
 

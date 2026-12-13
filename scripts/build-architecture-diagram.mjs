@@ -1,6 +1,5 @@
-// Draws the architecture diagram for the README (assets/architecture-light.svg and
-// -dark.svg). Drawn by hand instead of Mermaid, which cuts off labels and lays boxes
-// out on its own; one script keeps both colour variants identical.
+// Draws the architecture diagram for the README (assets/architecture.svg). Drawn by hand instead of Mermaid, which cuts off labels and lays boxes
+// out on its own.
 // After changing the project, edit the layout below and run:
 //
 //   node scripts/build-architecture-diagram.mjs
@@ -9,22 +8,14 @@ import { join } from "node:path";
 
 const outputFolder = process.argv[2] ?? "assets";
 
-// Colours close to GitHub's own, so the picture sits naturally in its light and dark theme.
-const themes = {
-  light: {
-    text: "#1f2328", muted: "#59636e", line: "#818b98",
-    card: "#ffffff", cardStroke: "#d1d9e0", panel: "#f6f8fa", panelStroke: "#d1d9e0",
-    accent: "#4f46e5", accentFill: "#eef2ff", accentStroke: "#c7d2fe",
-    secret: "#7d4e00", secretFill: "#fff8c5", secretStroke: "#d4a72c",
-    badge: "#4f46e5", badgeText: "#ffffff",
-  },
-  dark: {
-    text: "#e6edf3", muted: "#9198a1", line: "#768390",
-    card: "#151b23", cardStroke: "#3d444d", panel: "#0f141a", panelStroke: "#3d444d",
-    accent: "#a5b4fc", accentFill: "#1e1b4b", accentStroke: "#4f46e5",
-    secret: "#e3b341", secretFill: "#2e2311", secretStroke: "#9e6a03",
-    badge: "#6366f1", badgeText: "#ffffff",
-  },
+// Same palette as the README images. The picture has its own background, so one
+// variant serves both the light and the dark GitHub theme.
+const palette = {
+  page: "#e9e8e4", text: "#17161a", muted: "#45444c", line: "#12432f",
+  card: "#ffffff", cardStroke: "#ffffff", panel: "#f4f3f0", panelStroke: "#12432f",
+  accent: "#12432f", accentFill: "#eceeea", accentStroke: "#c9d3c4",
+  secret: "#2a2100", secretFill: "#ffd84a", secretStroke: "#ffd84a",
+  badge: "#12432f", badgeText: "#ffffff", ask: "#c8371d",
 };
 
 const font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -49,7 +40,7 @@ function text(x, y, content, { size = 14, weight = 400, color, anchor = "start" 
 }
 
 /** A card: icon, title and up to three lines of detail. */
-function card(t, { x, y, width, height, iconName, title, lines, fill = t.card, stroke = t.cardStroke, titleColor = t.text, iconColor = t.accent, detailColor = t.muted }) {
+function card(t, { x, y, width, height, iconName, title, lines, fill = t.card, stroke = t.cardStroke, titleColor = t.accent, iconColor = t.accent, detailColor = t.muted }) {
   return [
     `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="12" fill="${fill}" stroke="${stroke}"/>`,
     icon(iconName, x + 18, y + 18, iconColor),
@@ -61,7 +52,7 @@ function card(t, { x, y, width, height, iconName, title, lines, fill = t.card, s
 const mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
 /** A numbered arrow along a path; the head points right, left or down. */
-function arrow(t, { path, tip, direction, badge, step, label, labelAt, anchor = "middle" }) {
+function arrow(t, { path, tip, direction, badge, step, label, labelAt, anchor = "middle", color = t.badge }) {
   const [x, y] = tip;
   const head = {
     right: `M${x - 8} ${y - 4.5}L${x} ${y}L${x - 8} ${y + 4.5}z`,
@@ -71,7 +62,7 @@ function arrow(t, { path, tip, direction, badge, step, label, labelAt, anchor = 
   return [
     `<path d="${path}" stroke="${t.line}" stroke-width="1.5" fill="none"/>`,
     `<path d="${head}" fill="${t.line}"/>`,
-    `<circle cx="${badge[0]}" cy="${badge[1]}" r="10" fill="${t.badge}"/>`,
+    `<circle cx="${badge[0]}" cy="${badge[1]}" r="10" fill="${color}"/>`,
     text(badge[0], badge[1] + 4.5, String(step), { size: 12, weight: 700, color: t.badgeText, anchor: "middle" }),
     ...label.map((line, index) => text(labelAt[0], labelAt[1] + index * 16, line, { size: 12.5, color: t.muted, anchor })),
   ].join("\n");
@@ -87,7 +78,7 @@ function frame(t, { x, y, width, height, iconName, title, note }) {
   return [
     `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="12" fill="${t.card}" stroke="${t.cardStroke}"/>`,
     icon(iconName, x + 18, y + 18, t.accent),
-    text(x + 48, y + 33, title, { size: 15, weight: 600, color: t.text }),
+    text(x + 48, y + 33, title, { size: 15, weight: 600, color: t.accent }),
     text(x + width - 18, y + 33, note, { size: 12.5, color: t.muted, anchor: "end" }),
   ].join("\n");
 }
@@ -96,8 +87,8 @@ function diagram(t) {
   const parts = [
     card(t, { x: 40, y: 110, width: 220, height: 150, iconName: "browser", title: "You", lines: ["Terminal with", "Claude Code.", "Approve or reject."] }),
 
-    `<rect x="370" y="30" width="460" height="560" rx="16" fill="${t.panel}" stroke="${t.panelStroke}"/>`,
-    text(392, 62, "Claude Code", { size: 16, weight: 700, color: t.text }),
+    `<rect x="370" y="30" width="460" height="560" rx="16" fill="${t.panel}" stroke="${t.panelStroke}" stroke-width="2" stroke-dasharray="8 6"/>`,
+    text(392, 62, "Claude Code", { size: 16, weight: 700, color: t.accent }),
     text(495, 62, "· agent on your computer", { size: 13, color: t.muted }),
 
     frame(t, { x: 392, y: 84, width: 416, height: 160, iconName: "page", title: "Context", note: "read at start" }),
@@ -129,20 +120,19 @@ function diagram(t) {
 
     arrow(t, { path: "M260 150H384", tip: [392, 150], direction: "right", badge: [315, 150], step: 1, label: ["/plan-week"], labelAt: [315, 130] }),
     arrow(t, { path: "M808 180H922", tip: [930, 180], direction: "right", badge: [880, 180], step: 2, label: ["search,", "cart"], labelAt: [880, 144] }),
-    arrow(t, { path: "M392 232H268", tip: [260, 232], direction: "left", badge: [315, 232], step: 3, label: ["asks before", "each call"], labelAt: [315, 256] }),
+    arrow(t, { path: "M392 232H268", tip: [260, 232], direction: "left", badge: [315, 232], step: 3, color: t.ask, label: ["asks before", "each call"], labelAt: [315, 256] }),
     arrow(t, { path: "M1050 300V338", tip: [1050, 346], direction: "down", badge: [1050, 322], step: 4, label: ["adds items"], labelAt: [1068, 327], anchor: "start" }),
     arrow(t, { path: "M808 520H922", tip: [930, 520], direction: "right", badge: [880, 520], step: 5, label: ["writes"], labelAt: [880, 500] }),
     arrow(t, { path: "M150 260V616H1190V392H1178", tip: [1170, 392], direction: "left", badge: [600, 616], step: 6, label: ["you review the cart and submit the order"], labelAt: [600, 642] }),
   ];
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="${font}" role="img" aria-label="Architecture: you run /plan-week in Claude Code; the agent reads its context files, asks before each Rohlik call, searches products and fills the cart over MCP, saves the plan; you review the cart and submit the order">
+<rect width="1200" height="660" rx="16" fill="${t.page}"/>
 ${parts.join("\n")}
 </svg>
 `;
 }
 
-for (const [name, theme] of Object.entries(themes)) {
-  const path = join(outputFolder, `architecture-${name}.svg`);
-  writeFileSync(path, diagram(theme));
-  console.log(`Written ${path}`);
-}
+const path = join(outputFolder, "architecture.svg");
+writeFileSync(path, diagram(palette));
+console.log(`Written ${path}`);
