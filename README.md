@@ -88,7 +88,7 @@ Create `CLAUDE.local.md` for your household. It overrides the sample values and 
 - Nemáme rádi: houby.
 ```
 
-Nutrition and weekly rhythm are in the `VÝŽIVA` and `PLÁN` sections of `CLAUDE.md`.
+Optionally put your favourite recipes in a `recepty/` folder, one file per recipe (the folder is gitignored, so it stays private). The agent prefers them and adapts them to your portions. Nutrition and weekly rhythm are in the `VÝŽIVA` and `PLÁN` sections of `CLAUDE.md`.
 
 ### Fewer prompts
 
