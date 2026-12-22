@@ -11,7 +11,7 @@ A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs).
 | Planning the week | 20–30 minutes by hand | one command |
 | Shopping | 2–3 store trips a week, with travel | review the cart, submit, wait for delivery |
 | Recipes and nutrition | not written down | saved every week, with estimated nutrition |
-| **My time per week** | **around 6 hours** | **20–30 minutes:** run the agent, answer pantry questions, read the recipes, check the cart |
+| **My time per week** | **around 6 hours** | **20–30 minutes:** run the agent, approve the meal proposal, read the recipes, check the cart |
 
 All times are my own estimates, not measurements. The saved travel comes from **home delivery**; what the agent adds is the planning, the product selection and filling the cart.
 
@@ -23,7 +23,7 @@ It is a small, complete example of what I care about in AI adoption: a real rout
 
 ## Architecture
 
-![You run /plan-week in Claude Code. The agent reads CLAUDE.md, the command file, CLAUDE.local.md and pantry.md, asks before each Rohlík call, searches products and fills the cart through the Rohlík MCP server, and saves the plan to plans/. Permissions in .claude/settings.json are enforced by Claude Code. You review the cart and submit the order.](assets/architecture.svg)
+![You run /plan-week in Claude Code. The agent reads CLAUDE.md, the command file, CLAUDE.local.md and recepty/, proposes the meals for your approval, asks before each Rohlík call, searches products and fills the cart through the Rohlík MCP server, and saves the plan to plans/. Permissions in .claude/settings.json are enforced by Claude Code. You review the cart and submit the order.](assets/architecture.svg)
 
 MCP (Model Context Protocol) is the standard that lets the agent use an external service, here the Rohlík product search and cart.
 
@@ -88,7 +88,7 @@ Create `CLAUDE.local.md` for your household. It overrides the sample values and 
 - Nemáme rádi: houby.
 ```
 
-Optionally list what you already have in `pantry.md` (`cp pantry.example.md pantry.md`). Nutrition and weekly rhythm are in the `VÝŽIVA` and `PLÁN` sections of `CLAUDE.md`.
+Nutrition and weekly rhythm are in the `VÝŽIVA` and `PLÁN` sections of `CLAUDE.md`.
 
 ### Fewer prompts
 
@@ -130,7 +130,6 @@ Check tool names with `/mcp`, they can change. In the default mode, a tool that 
 | `.mcp.json` | address of the Rohlík MCP server |
 | `scripts/build-architecture-diagram.mjs` | draws the architecture diagram |
 | `examples/ukazka-planu.md` | illustrative sample plan (Czech) |
-| `pantry.example.md` | pantry template |
 
 ## Disclaimer and licence
 
