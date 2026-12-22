@@ -20,8 +20,8 @@
 <rect x="410" y="174" width="186" height="32" rx="8" fill="#eceeea" stroke="#c9d3c4"/>
 <text x="503" y="194.5" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#12432f" text-anchor="middle">CLAUDE.local.md</text>
 <rect x="604" y="174" width="186" height="32" rx="8" fill="#eceeea" stroke="#c9d3c4"/>
-<text x="697" y="194.5" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#12432f" text-anchor="middle">pantry.md</text>
-<text x="410" y="230" font-size="12.5" font-weight="400" fill="#45444c" text-anchor="start">CLAUDE.local.md and pantry.md are private (gitignored)</text>
+<text x="697" y="194.5" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#12432f" text-anchor="middle">recepty/</text>
+<text x="410" y="230" font-size="12.5" font-weight="400" fill="#45444c" text-anchor="start">CLAUDE.local.md and recepty/ are private (gitignored)</text>
 <rect x="392" y="262" width="416" height="160" rx="12" fill="#ffffff" stroke="#ffffff"/>
 <g transform="translate(410 280)" fill="none" stroke="#12432f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#12432f"><path d="M3 17 8 3.5h1L14 17M4.6 12.5h7.8M14.5 17v-6.2a2.7 2.7 0 0 1 5 0V17"/></g>
 <text x="440" y="295" font-size="15" font-weight="600" fill="#12432f" text-anchor="start">CLAUDE.md</text>

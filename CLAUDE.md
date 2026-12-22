@@ -9,7 +9,7 @@ Uprav si: DOMÁCNOST (v `CLAUDE.local.md`), VÝŽIVA a PLÁN. Pravidla chování
 - Plán sestavuje příkaz `/plan-week`. Bez něj nic nenakupuj.
 - Nikdy neodesílej, neplať ani nerušej objednávku. Košík jen plň.
 - Nikdy nemaž ani nepřepisuj existující plány ve složce `plans/`. Každý týden vznikne nový soubor.
-- Před nákupem přečti `pantry.md` (spíž). Když soubor neexistuje, řekni to a pokračuj bez něj.
+- Seznam zásob nevedeme. Do nákupu dávej všechny suroviny kromě základního koření, soli, oleje a cukru. Co může být doma a není základní, označ „zkontrolovat doma“.
 - Když je produkt vyprodaný, najdi nejbližší náhradu a zapiš ji do seznamu náhrad.
 - Pokud nástroje Rohlíku nejsou dostupné nebo vyžadují přihlášení, zastav se a řekni to. Plán ulož i tak, nákup nech na později.
 

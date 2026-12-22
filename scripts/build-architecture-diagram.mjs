@@ -95,8 +95,8 @@ function diagram(t) {
     chip(t, 410, 134, 186, "CLAUDE.md"),
     chip(t, 604, 134, 186, "plan-week.md"),
     chip(t, 410, 174, 186, "CLAUDE.local.md"),
-    chip(t, 604, 174, 186, "pantry.md"),
-    text(410, 230, "CLAUDE.local.md and pantry.md are private (gitignored)", { size: 12.5, color: t.muted }),
+    chip(t, 604, 174, 186, "recepty/"),
+    text(410, 230, "CLAUDE.local.md and recepty/ are private (gitignored)", { size: 12.5, color: t.muted }),
 
     card(t, { x: 392, y: 262, width: 416, height: 160, iconName: "type", title: "CLAUDE.md", lines: [
       "Behaviour: never submit, pay or cancel an order", "Household: people, tastes, allergies", "Nutrition and weekly plan: protein, meal prep",
