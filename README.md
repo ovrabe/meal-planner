@@ -19,11 +19,13 @@ Je to malý, ale úplný příklad toho, na čem mi u zavádění AI záleží: 
 
 ## Jak to funguje
 
-![Čtyři kroky. 1 Zadání: napište /plan-week. 2 Plán: jídla a recepty podle vašich pravidel. 3 Schválení: Claude se zeptá, než sáhne na košík. 4 Objednávka: košík zkontrolujete a odešlete.](assets/steps-receipt.png)
+Agent nejdřív jen **navrhne jídla po dnech** a zastaví se. Dokud je neschválíte, nepočítá suroviny ani nesahá na Rohlík. Po schválení rozepíše recepty, připraví nákupní seznam (případně zvlášť pro obchod, do kterého nemá nástroje), vloží zbytek do košíku na Rohlíku a plán uloží do `plans/`. Před každým voláním Rohlíku se ještě zeptá. Objednávku vždy odesíláte vy.
+
+![Čtyři kroky. 1 Zadání: napište /plan-week. 2 Návrh: jídla po dnech, bez nákupu. 3 Schválení: schválíte jídla, pak se Claude ptá před každým voláním Rohlíku. 4 Objednávka: košík zkontrolujete a odešlete.](assets/steps-receipt.png)
 
 ## Architektura
 
-![Spustíte /plan-week v Claude Code. Agent načte CLAUDE.md, soubor příkazu, CLAUDE.local.md a recepty/, navrhne jídla ke schválení, před každým voláním Rohlíku se zeptá, vyhledá produkty a naplní košík přes MCP server Rohlíku a plán uloží do plans/. Oprávnění v .claude/settings.json vynucuje Claude Code. Košík zkontrolujete a objednávku odešlete vy.](assets/architecture.svg)
+![Spustíte /plan-week v Claude Code. Agent načte CLAUDE.md, soubor příkazu, CLAUDE.local.md a recepty/, navrhne jídla ke schválení, po schválení před každým voláním Rohlíku se zeptá, vyhledá produkty a naplní košík přes MCP server Rohlíku a plán uloží do plans/. Oprávnění v .claude/settings.json vynucuje Claude Code. Košík zkontrolujete a objednávku odešlete vy.](assets/architecture.svg)
 
 MCP (Model Context Protocol) je standard, kterým agent používá externí službu, tady vyhledávání produktů a košík Rohlíku.
 
@@ -34,6 +36,7 @@ Košík kontrolujete a objednávku odesíláte sami. Pojistky za tím nejsou ste
 | Pojistka | Jak je vynucená |
 |---|---|
 | Nikdy neodeslat, nezaplatit ani nezrušit objednávku | pokyn v `CLAUDE.md` |
+| Suroviny a košík až po schválení jídel | krok v příkazu `/plan-week` (pokyn, ne vynucené pravidlo) |
 | Každé volání nástroje Rohlíku vyžaduje schválení | pravidlo oprávnění v `.claude/settings.json` |
 | Zápis bez dotazu jen do `plans/` | pravidlo oprávnění v `.claude/settings.json` |
 | Osobní údaje nejdou do gitu | `.gitignore` |

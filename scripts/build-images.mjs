@@ -37,7 +37,7 @@ h1{font-weight:800;font-size:76px;line-height:1.02;letter-spacing:-.03em}
   <span style="background:#ffd84a;color:#2a2200;font-size:56px;font-weight:800;padding:0 16px">20–30 min</span></div>
 <div class="l" style="top:510px;font-size:22px;font-weight:500">můj týdenní čas na obědy a nákup (odhad)</div>
 <div class="l" style="top:660px;display:flex;gap:8px">
-  <span class="pill" style="background:#fff">1 zadání</span><span class="pill" style="background:#ffd84a;color:#2a2200">2 plán</span>
+  <span class="pill" style="background:#fff">1 zadání</span><span class="pill" style="background:#ffd84a;color:#2a2200">2 návrh</span>
   <span class="pill" style="background:#c8361e;color:#fff">3 schválení</span><span class="pill" style="background:#12432f;color:#fff">4 objednávka</span></div>
 <div class="receipt r">
   <div style="text-align:center;font-weight:800;font-size:30px;margin:14px 0 22px;font-family:'Space Mono';letter-spacing:.02em">UKÁZKOVÝ TÝDEN</div>
@@ -68,8 +68,8 @@ h2{position:absolute;left:72px;top:44px;font-weight:800;font-size:54px;letter-sp
 </style>
 <h2>Jak to funguje: čtyři kroky, <span class="tag">rozhodujete vy.</span></h2>
 <div class="receipt card" style="left:68px;transform:rotate(-.4deg)"><div class="n" style="border:3px solid #12432f">1</div><h3>Zadání</h3><div class="dash"></div><p>Napište jeden příkaz.</p><div class="term"><b>/plan-week</b></div></div>
-<div class="receipt card" style="left:344px;transform:rotate(.3deg)"><div class="n" style="background:#ffd84a;color:#2a2200">2</div><h3>Plán</h3><div class="dash"></div><p>Jídla a recepty podle vašich pravidel.</p></div>
-<div class="receipt card" style="left:620px;transform:rotate(-.2deg)"><div class="n" style="background:#c8361e;color:#fff">3</div><h3>Schválení</h3><div class="dash"></div><p>Claude se zeptá před každým vložením do košíku.</p><div class="term"><b>&gt; Ano</b> &nbsp;&nbsp; Ne</div></div>
+<div class="receipt card" style="left:344px;transform:rotate(.3deg)"><div class="n" style="background:#ffd84a;color:#2a2200">2</div><h3>Návrh</h3><div class="dash"></div><p>Jídla po dnech podle vašich pravidel. Zatím bez nákupu.</p></div>
+<div class="receipt card" style="left:620px;transform:rotate(-.2deg)"><div class="n" style="background:#c8361e;color:#fff">3</div><h3>Schválení</h3><div class="dash"></div><p>Schválíte jídla, pak každý krok v Rohlíku.</p><div class="term"><b>&gt; Ano</b> &nbsp;&nbsp; Ne</div></div>
 <div class="receipt card" style="left:896px;transform:rotate(.4deg)"><div class="n" style="background:#12432f;color:#fff">4</div><h3>Objednávka</h3><div class="dash"></div><p>Košík zkontrolujete a odešlete.</p></div>`;
 
 const dir = mkdtempSync(join(tmpdir(), "meal-images-"));
