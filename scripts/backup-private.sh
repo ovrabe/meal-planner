@@ -20,7 +20,7 @@ if grep -rniE "(api[_-]?key|secret|token|password|heslo|bearer)[\"' ]*[:=]" "$SR
 fi
 
 mkdir -p "$DEST/recepty" "$DEST/plans"
-cp "$SRC"/CLAUDE.local.md "$SRC"/jidelnicek.local.md "$DEST"/ 2>/dev/null || true
+cp "$SRC"/CLAUDE.local.md "$SRC"/jidelnicek.local.md "$SRC"/preference.local.md "$DEST"/ 2>/dev/null || true
 rsync -a --delete "$SRC/recepty/" "$DEST/recepty/"
 rsync -a --delete "$SRC/plans/" "$DEST/plans/"
 
