@@ -4,8 +4,7 @@
 .env.*
 *.local.md
 
-# Osobní data (spíž, vygenerované plány)
-pantry.md
+# Osobní data (vygenerované plány)
 plans/
 output/
 recepty/
