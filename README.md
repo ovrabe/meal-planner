@@ -1,6 +1,6 @@
 ![meal-planner: naplánuje AI, zaplatí člověk. Týdenní čas na obědy a nákup z asi 6 hodin na 20–30 minut (odhad). Ukázkový týden na účtence, otázka na schválení před vložením do košíku a 38 položek vložených do košíku při jednom skutečném běhu.](assets/hero-time.png)
 
-> **In English, briefly.** A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. The order stays with the human by design: you review the cart and submit it. About 6 hours a week down to 20–30 minutes (my estimate). Rules, command and sample plan are in Czech; images and the diagram are being translated.
+> **In English, briefly.** A weekly lunch planner that runs in [Claude Code](https://code.claude.com/docs). One command plans the meals, writes the recipes and fills a real grocery cart on [Rohlík.cz](https://www.rohlik.cz), a Czech online supermarket. The order stays with the human by design: you review the cart and submit it. About 6 hours a week down to 20–30 minutes (my estimate). Rules, command, sample plan, images and the diagram are in Czech.
 
 Týdenní plánovač obědů, který běží v [Claude Code](https://code.claude.com/docs). Na příkaz `/plan-week` navrhne jídla, napíše recepty a naplní skutečný košík na [Rohlík.cz](https://www.rohlik.cz). **Objednávka zůstává na člověku záměrně:** košík zkontrolujete a odešlete sami, agent udělá zbytek. Můj týdenní čas na obědy a nákup klesl z asi 6 hodin na 20–30 minut.
 
@@ -133,6 +133,7 @@ Názvy nástrojů ověřte přes `/mcp`, mohou se změnit. Ve výchozím režimu
 | `.claude/settings.json` | oprávnění |
 | `.mcp.json` | adresa MCP serveru Rohlíku |
 | `scripts/build-architecture-diagram.mjs` | vykreslí schéma architektury |
+| `scripts/build-images.mjs` | vykreslí obrázky do README (potřebuje Chrome) |
 | `scripts/backup-private.sh` | zkopíruje soukromé soubory do vašeho soukromého záložního repa |
 | `examples/ukazka-planu.md` | ukázkový plán |
 
