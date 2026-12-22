@@ -85,26 +85,26 @@ function frame(t, { x, y, width, height, iconName, title, note }) {
 
 function diagram(t) {
   const parts = [
-    card(t, { x: 40, y: 110, width: 220, height: 150, iconName: "browser", title: "You", lines: ["Terminal with", "Claude Code.", "Approve or reject."] }),
+    card(t, { x: 40, y: 110, width: 220, height: 150, iconName: "browser", title: "Vy", lines: ["Terminál s", "Claude Code.", "Schvalujete nebo zamítáte."] }),
 
     `<rect x="370" y="30" width="460" height="560" rx="16" fill="${t.panel}" stroke="${t.panelStroke}" stroke-width="2" stroke-dasharray="8 6"/>`,
     text(392, 62, "Claude Code", { size: 16, weight: 700, color: t.accent }),
-    text(495, 62, "· agent on your computer", { size: 13, color: t.muted }),
+    text(495, 62, "· agent ve vašem počítači", { size: 13, color: t.muted }),
 
-    frame(t, { x: 392, y: 84, width: 416, height: 160, iconName: "page", title: "Context", note: "read at start" }),
+    frame(t, { x: 392, y: 84, width: 416, height: 160, iconName: "page", title: "Kontext", note: "načte se na začátku" }),
     chip(t, 410, 134, 186, "CLAUDE.md"),
     chip(t, 604, 134, 186, "plan-week.md"),
     chip(t, 410, 174, 186, "CLAUDE.local.md"),
     chip(t, 604, 174, 186, "recepty/"),
-    text(410, 230, "CLAUDE.local.md and recepty/ are private (gitignored)", { size: 12.5, color: t.muted }),
+    text(410, 230, "CLAUDE.local.md a recepty/ jsou soukromé (v gitignore)", { size: 12.5, color: t.muted }),
 
     card(t, { x: 392, y: 262, width: 416, height: 160, iconName: "type", title: "CLAUDE.md", lines: [
-      "Behaviour: never submit, pay or cancel an order", "Household: people, tastes, allergies", "Nutrition and weekly plan: protein, meal prep",
-      "Shopping: price per kg, ingredients, deals", "Output: format of the saved plan"] }),
+      "Chování: nikdy neodeslat, nezaplatit ani nezrušit objednávku", "Domácnost: lidé, chutě, alergie", "Výživa a týdenní plán: bílkoviny, meal prep",
+      "Nákup: cena za kg, složení, akce", "Výstup: formát uloženého plánu"] }),
 
     card(t, {
-      x: 392, y: 440, width: 416, height: 128, iconName: "lock", title: "Permissions · .claude/settings.json",
-      lines: ["ask: every Rohlík tool call (mcp__rohlik)", "allow: writing to plans/ (Edit(plans/**))", "Enforced by Claude Code, not by the model"],
+      x: 392, y: 440, width: 416, height: 128, iconName: "lock", title: "Oprávnění · .claude/settings.json",
+      lines: ["ask: každé volání nástroje Rohlíku (mcp__rohlik)", "allow: zápis do plans/ (Edit(plans/**))", "Vynucuje Claude Code, ne model"],
       fill: t.secretFill, stroke: t.secretStroke, titleColor: t.secret, iconColor: t.secret, detailColor: t.secret,
     }),
 
@@ -113,20 +113,20 @@ function diagram(t) {
     chip(t, 948, 156, 204, "batch_search_products"),
     chip(t, 948, 196, 204, "get_cart"),
     chip(t, 948, 236, 204, "add_items_to_cart"),
-    text(948, 289, "address set in .mcp.json", { size: 12.5, color: t.muted }),
+    text(948, 289, "adresa je v .mcp.json", { size: 12.5, color: t.muted }),
 
-    card(t, { x: 930, y: 346, width: 240, height: 92, iconName: "database", title: "Rohlík.cz cart", lines: ["Waits for your review"] }),
-    card(t, { x: 930, y: 470, width: 240, height: 98, iconName: "page", title: "plans/", lines: ["Weekly plan, recipes,", "nutrition (gitignored)"] }),
+    card(t, { x: 930, y: 346, width: 240, height: 92, iconName: "database", title: "Košík na Rohlík.cz", lines: ["Čeká na vaši kontrolu"] }),
+    card(t, { x: 930, y: 470, width: 240, height: 98, iconName: "page", title: "plans/", lines: ["Týdenní plán, recepty,", "výživa (v gitignore)"] }),
 
     arrow(t, { path: "M260 150H384", tip: [392, 150], direction: "right", badge: [315, 150], step: 1, label: ["/plan-week"], labelAt: [315, 130] }),
-    arrow(t, { path: "M808 180H922", tip: [930, 180], direction: "right", badge: [880, 180], step: 2, label: ["search,", "cart"], labelAt: [880, 144] }),
-    arrow(t, { path: "M392 232H268", tip: [260, 232], direction: "left", badge: [315, 232], step: 3, color: t.ask, label: ["asks before", "each call"], labelAt: [315, 256] }),
-    arrow(t, { path: "M1050 300V338", tip: [1050, 346], direction: "down", badge: [1050, 322], step: 4, label: ["adds items"], labelAt: [1068, 327], anchor: "start" }),
-    arrow(t, { path: "M808 520H922", tip: [930, 520], direction: "right", badge: [880, 520], step: 5, label: ["writes"], labelAt: [880, 500] }),
-    arrow(t, { path: "M150 260V616H1190V392H1178", tip: [1170, 392], direction: "left", badge: [600, 616], step: 6, label: ["you review the cart and submit the order"], labelAt: [600, 642] }),
+    arrow(t, { path: "M808 180H922", tip: [930, 180], direction: "right", badge: [880, 180], step: 2, label: ["hledá,", "košík"], labelAt: [880, 144] }),
+    arrow(t, { path: "M392 232H268", tip: [260, 232], direction: "left", badge: [315, 232], step: 3, color: t.ask, label: ["zeptá se před", "každým voláním"], labelAt: [315, 256] }),
+    arrow(t, { path: "M1050 300V338", tip: [1050, 346], direction: "down", badge: [1050, 322], step: 4, label: ["vkládá položky"], labelAt: [1068, 327], anchor: "start" }),
+    arrow(t, { path: "M808 520H922", tip: [930, 520], direction: "right", badge: [880, 520], step: 5, label: ["zapisuje"], labelAt: [880, 500] }),
+    arrow(t, { path: "M150 260V616H1190V392H1178", tip: [1170, 392], direction: "left", badge: [600, 616], step: 6, label: ["košík zkontrolujete a objednávku odešlete vy"], labelAt: [600, 642] }),
   ];
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="${font}" role="img" aria-label="Architecture: you run /plan-week in Claude Code; the agent reads its context files, asks before each Rohlik call, searches products and fills the cart over MCP, saves the plan; you review the cart and submit the order">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="${font}" role="img" aria-label="Architektura: v Claude Code spustíte /plan-week; agent načte kontext, před každým voláním Rohlíku se zeptá, vyhledá produkty a naplní košík přes MCP server Rohlíku a plán uloží do plans/. Košík zkontrolujete a objednávku odešlete vy.">
 <rect width="1200" height="660" rx="16" fill="${t.page}"/>
 ${parts.join("\n")}
 </svg>
