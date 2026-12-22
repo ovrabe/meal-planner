@@ -90,6 +90,9 @@ Create `CLAUDE.local.md` for your household. It overrides the sample values and 
 
 Optionally put your favourite recipes in a `recepty/` folder, one file per recipe (the folder is gitignored, so it stays private). The agent prefers them and adapts them to your portions. Nutrition and weekly rhythm are in the `VÝŽIVA` and `PLÁN` sections of `CLAUDE.md`.
 
+### Back up your private files
+Your household file, favourite recipes and weekly plans are gitignored, so they never reach this public repo. To keep a copy, create a **separate private** repository, clone it next to this one as `meal-planner-private`, and run `scripts/backup-private.sh`. The script refuses to run if the target is not private or if a file looks like it contains a secret.
+
 ### Fewer prompts
 
 To allow search and adding to the cart without asking, and block cart clearing, delivery and payment changes, replace the `permissions` block in `.claude/settings.json`. The `ask` line must go, because it takes priority over `allow`.
@@ -129,6 +132,7 @@ Check tool names with `/mcp`, they can change. In the default mode, a tool that 
 | `.claude/settings.json` | permissions |
 | `.mcp.json` | address of the Rohlík MCP server |
 | `scripts/build-architecture-diagram.mjs` | draws the architecture diagram |
+| `scripts/backup-private.sh` | copies the private files to your own private backup repo |
 | `examples/ukazka-planu.md` | illustrative sample plan (Czech) |
 
 ## Disclaimer and licence
