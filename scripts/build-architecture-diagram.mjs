@@ -120,7 +120,7 @@ function diagram(t) {
 
     arrow(t, { path: "M260 150H384", tip: [392, 150], direction: "right", badge: [315, 150], step: 1, label: ["/plan-week"], labelAt: [315, 130] }),
     arrow(t, { path: "M808 180H922", tip: [930, 180], direction: "right", badge: [880, 180], step: 2, label: ["hledá,", "košík"], labelAt: [880, 144] }),
-    arrow(t, { path: "M392 232H268", tip: [260, 232], direction: "left", badge: [315, 232], step: 3, color: t.ask, label: ["zeptá se před", "každým voláním"], labelAt: [315, 256] }),
+    arrow(t, { path: "M392 232H268", tip: [260, 232], direction: "left", badge: [315, 232], step: 3, color: t.ask, label: ["jídla ke schválení,", "pak každé volání"], labelAt: [315, 256] }),
     arrow(t, { path: "M1050 300V338", tip: [1050, 346], direction: "down", badge: [1050, 322], step: 4, label: ["vkládá položky"], labelAt: [1068, 327], anchor: "start" }),
     arrow(t, { path: "M808 520H922", tip: [930, 520], direction: "right", badge: [880, 520], step: 5, label: ["zapisuje"], labelAt: [880, 500] }),
     arrow(t, { path: "M150 260V616H1190V392H1178", tip: [1170, 392], direction: "left", badge: [600, 616], step: 6, label: ["košík zkontrolujete a objednávku odešlete vy"], labelAt: [600, 642] }),

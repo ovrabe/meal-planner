@@ -72,8 +72,8 @@
 <path d="M268 227.5L260 232L268 236.5z" fill="#12432f"/>
 <circle cx="315" cy="232" r="10" fill="#c8371d"/>
 <text x="315" y="236.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
-<text x="315" y="256" font-size="12.5" font-weight="400" fill="#45444c" text-anchor="middle">zeptá se před</text>
-<text x="315" y="272" font-size="12.5" font-weight="400" fill="#45444c" text-anchor="middle">každým voláním</text>
+<text x="315" y="256" font-size="12.5" font-weight="400" fill="#45444c" text-anchor="middle">jídla ke schválení,</text>
+<text x="315" y="272" font-size="12.5" font-weight="400" fill="#45444c" text-anchor="middle">pak každé volání</text>
 <path d="M1050 300V338" stroke="#12432f" stroke-width="1.5" fill="none"/>
 <path d="M1045.5 338L1050 346L1054.5 338z" fill="#12432f"/>
 <circle cx="1050" cy="322" r="10" fill="#12432f"/>
